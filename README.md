@@ -64,7 +64,7 @@ sigefs-bd/
 └── README.md
 ```
 
-> Os arquivos do Tópico 2 (`01` a `05`) serão adicionados pelos responsáveis por esse tópico.
+> Os arquivos `01` a `05` têm o mesmo conteúdo das seções 2.1 a 2.5 do documento do Projeto Físico. O `05_selects.sql` ainda está vazio, à espera da seção 2.5.
 
 ### Por que duas pastas?
 
