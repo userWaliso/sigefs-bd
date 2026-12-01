@@ -1,0 +1,37 @@
+name: sigefs
+
+services:
+  db:
+    # PostgreSQL 16: os scripts do projeto usam recursos exclusivos do PostgreSQL
+    # (SERIAL, plpgsql, num_nonnulls, DEFERRABLE).
+    image: postgres:16
+    environment:
+      # A própria imagem cria o banco "sigefs" e o usuário na primeira inicialização.
+      POSTGRES_DB: sigefs
+      POSTGRES_USER: ${POSTGRES_USER:-sigefs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sigefs}
+      # UTF-8 com ordenação em português (ICU pt-BR): acentos ordenados corretamente.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale-provider=icu --icu-locale=pt-BR"
+      # Fuso do servidor; o initdb grava este valor no postgresql.conf.
+      TZ: America/Sao_Paulo
+      # Permite rodar "psql" dentro do container sem informar usuário e banco.
+      PGUSER: ${POSTGRES_USER:-sigefs}
+      PGDATABASE: sigefs
+    ports:
+      # Exposto só para a própria máquina (127.0.0.1), nunca para a rede.
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      # Dados persistem entre reinicializações do container.
+      - dados:/var/lib/postgresql/data
+      # Scripts executados automaticamente na PRIMEIRA inicialização (volume vazio).
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Testa via TCP (-h 127.0.0.1): durante a inicialização o servidor temporário
+      # só escuta via socket, então o banco só fica "healthy" depois dos scripts.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -d sigefs"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dados:

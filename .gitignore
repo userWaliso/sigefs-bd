@@ -1,0 +1,9 @@
+# Configuração local de cada integrante (porta, senha)
+.env
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
