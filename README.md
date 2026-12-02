@@ -60,11 +60,12 @@ sigefs-bd/
 │   └── scripts/           # executados MANUALMENTE
 │       ├── 03_deletes.sql        # Tópico 2.3
 │       ├── 04_updates.sql        # Tópico 2.4
-│       └── 05_selects.sql        # Tópico 2.5
+│       ├── 05_selects.sql        # Tópico 2.5
+│       └── 05_selects_resultados.md  # saída real de cada consulta do 05
 └── README.md
 ```
 
-> Os arquivos do Tópico 2 (`01` a `05`) serão adicionados pelos responsáveis por esse tópico.
+> Os scripts `01` a `05` têm o mesmo conteúdo das seções 2.1 a 2.5 do documento do Projeto Físico. Os selects consideram o banco depois de rodar `03_deletes` e `04_updates`, nessa ordem.
 
 ### Por que duas pastas?
 
